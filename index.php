@@ -240,295 +240,37 @@ $foodsResult = $conn->query("SELECT * FROM foods ORDER BY id ASC");
            =================================================================== -->
       <div class="food-grid" id="foodGrid">
 
-        <!-- Food Item 1 -->
-        <article class="food-card" data-category="cake">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/cake1.jpg" alt="Midnight Tide Chocolate Cake">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+       <?php if ($foodsResult && $foodsResult->num_rows > 0): ?>
+  <?php while ($food = $foodsResult->fetch_assoc()): ?>
+    <article class="food-card" data-category="<?= htmlspecialchars(strtolower($food['category'])) ?>">
+      <div class="food-card-img-wrap" title="Click to enlarge photo">
+        <img src="<?= htmlspecialchars($food['image']) ?>" alt="<?= htmlspecialchars($food['name']) ?>">
+        <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-details">
+          <div class="food-category-tag"><?= htmlspecialchars(ucfirst($food['category'])) ?></div>
+          <h3 class="food-title"><?= htmlspecialchars($food['name']) ?></h3>
+          <p class="food-desc"><?= htmlspecialchars($food['description']) ?></p>
+        </div>
+        <div class="food-footer">
+          <div class="food-price">NT$<?= number_format($food['price'], 0) ?></div>
+          <div class="cart-controls">
+            <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+              <i class="fa fa-minus"></i>
+            </button>
+            <span class="cart-qty" aria-live="polite">0</span>
+            <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+              <i class="fa fa-plus"></i>
+            </button>
           </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Cake</div>
-              <h3 class="food-title">Midnight Tide Chocolate Cake</h3>
-              <p class="food-desc">
-                A rich chocolate cake draped in soft cream, dusted with cocoa, and finished with a sprig of rosemary.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$180</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 2 -->
-        <article class="food-card" data-category="cake">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/cake2.jpg" alt="Berry Tide Basque Cheesecake">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Cake</div>
-              <h3 class="food-title">Berry Tide Basque Cheesecake</h3>
-              <p class="food-desc">
-                Creamy Basque cheesecake topped with a tangy berry sauce and a spoonful of cream. The bright berry flavor balances the richness of the cheesecake.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$150</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 3 -->
-        <article class="food-card" data-category="cake">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/cake3.jpg" alt="Silky Classic Basque Cheesecake">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Cake</div>
-              <h3 class="food-title">Silky Classic Basque Cheesecake</h3>
-              <p class="food-desc">
-                A smooth, creamy Basque cheesecake with a crumbly base and a delicate swirl of cream.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$130</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 4 -->
-        <article class="food-card" data-category="cake">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/cake4.jpg" alt="Midnight Pecan Brownie">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Cake</div>
-              <h3 class="food-title">Midnight Pecan Brownie</h3>
-              <p class="food-desc">
-                A fudgy chocolate brownie topped with pecans for a buttery crunch.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$130</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 5 -->
-        <article class="food-card" data-category="cake">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/cake5.jpg" alt="Lemon Cloud Meringue Tart">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Cake</div>
-              <h3 class="food-title">Lemon Cloud Meringue Tart</h3>
-              <p class="food-desc">
-                Bright, tangy lemon filling in a crisp golden shell, topped with lightly toasted meringue and a sprinkle of citrus zest.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$140</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 6 -->
-        <article class="food-card" data-category="cake">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/cake6-2.jpg" alt="Golden Tide Green Grape Mousse Cake">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Cake</div>
-              <h3 class="food-title">Golden Tide Green Grape Mousse Cake</h3>
-              <p class="food-desc">
-                Juicy green grapes bring a fresh, fruity sweetness to silky cream mousse. 
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$130</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 7 -->
-        <article class="food-card" data-category="drink">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/drink1.jpg" alt="Jade Lagoon Iced Matcha Latte">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Drink</div>
-              <h3 class="food-title">Jade Lagoon Iced Matcha Latte</h3>
-              <p class="food-desc">
-                Earthy matcha meets smooth milk over ice, with a gentle bitterness that lingers after each sip.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$110</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 8 -->
-        <article class="food-card" data-category="drink">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/drink2.jpg" alt="Sunset Orange Fizz">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Drink</div>
-              <h3 class="food-title">Sunset Orange Fizz</h3>
-              <p class="food-desc">
-                A sparkling orange cooler served over ice with citrus slices and a fragrant sprig of rosemary.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$120</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 9 -->
-        <article class="food-card" data-category="drink">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/drink3.jpg" alt="Strawberry Swirl Milk">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Drink</div>
-              <h3 class="food-title">Strawberry Swirl Milk</h3>
-              <p class="food-desc">
-                A ruby-red strawberry layer beneath creamy milk. Give it a stir and watch it turn pink.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$140</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Food Item 10 -->
-        <article class="food-card" data-category="shaved-ice">
-          <div class="food-card-img-wrap" title="Click to enlarge photo">
-            <img src="images/ice1.jpg" alt="Emerald Grape Snow Ice">
-            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
-          </div>
-          <div class="food-card-body">
-            <div class="food-card-details">
-              <div class="food-category-tag">Shaved Ice</div>
-              <h3 class="food-title">Emerald Grape Snow Ice</h3>
-              <p class="food-desc">
-                Fluffy shaved ice piled with juicy green grapes, whipped cream, blueberries, and crisp almond flakes.
-              </p>
-            </div>
-            <div class="food-footer">
-              <div class="food-price">NT$220</div>
-              <div class="cart-controls">
-                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
-                  <i class="fa fa-minus"></i>
-                </button>
-                <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
+        </div>
+      </div>
+    </article>
+  <?php endwhile; ?>
+<?php else: ?>
+  <p style="grid-column:1/-1;text-align:center;color:#64748b;">No menu items found in database.</p>
+<?php endif; ?>
 
       </div><!-- End food-grid -->
 
