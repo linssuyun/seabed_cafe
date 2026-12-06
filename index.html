@@ -152,15 +152,16 @@
        ===================================================================== -->
   <main class="w3-main" style="margin-left:300px" id="home">
 
-    <!-- Floating Member Button (Desktop, top-right, left of the cart) -->
-    <button type="button" class="member-trigger member-trigger-float" title="Member Center" aria-label="Open member center">
-      <i class="fa fa-user"></i><span class="order-badge" hidden>0</span>
-    </button>
-
-    <!-- Floating Cart Button (Desktop, top-right) -->
-    <button type="button" class="cart-trigger cart-trigger-float w3-hide-medium w3-hide-small" title="Open cart" aria-label="Open cart">
-      <i class="fa fa-shopping-cart"></i><span class="cart-count" hidden>0</span>
-    </button>
+    <!-- Floating toolbar capsule (Desktop, top-right): cart + member -->
+    <div class="toolbar-capsule toolbar-float" role="toolbar" aria-label="Cart and member center">
+      <button type="button" class="cart-trigger cart-trigger-float" title="Open cart" aria-label="Open cart">
+        <i class="fa fa-shopping-cart"></i><span class="cart-count" hidden>0</span>
+      </button>
+      <span class="toolbar-divider" aria-hidden="true"></span>
+      <button type="button" class="member-trigger member-trigger-float" title="Member Center" aria-label="Open member center">
+        <i class="fa fa-user"></i><span class="order-badge" hidden>0</span>
+      </button>
+    </div>
 
     <!-- Mobile Top Header Bar with Hamburger Button -->
     <header class="w3-container w3-hide-large w3-white w3-padding-16" style="border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2">
@@ -170,10 +171,11 @@
       <span style="font-weight:800;font-size:17px;color:var(--color-ocean-dark);letter-spacing:0.5px">
         SEABED<span style="color:var(--color-ocean-cyan)"></span> CAFE
       </span>
-      <div style="display:flex;align-items:center;gap:12px">
+      <div class="toolbar-capsule" role="toolbar" aria-label="Cart and member center">
         <button type="button" class="cart-trigger cart-trigger-header" title="Open cart" aria-label="Open cart">
-        <i class="fa fa-shopping-cart"></i><span class="cart-count" hidden>0</span>
-      </button>
+          <i class="fa fa-shopping-cart"></i><span class="cart-count" hidden>0</span>
+        </button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
         <button type="button" class="member-trigger member-trigger-header" title="Member Center" aria-label="Open member center">
           <i class="fa fa-user"></i><span class="order-badge" hidden>0</span>
         </button>
@@ -202,7 +204,8 @@
       </div>
       <div class="hero-copy">
         <p class="hero-subtitle">
-          Welcome to Seabed Cafe, your little corner of the ocean online. Browse our menu of cakes, refreshing drinks, and shaved ice. Order online and we’ll deliver your treats right to your dorm.
+          <span>Welcome to Seabed Cafe, your little corner of the ocean online. Browse our menu of cakes,</span>
+          <span>refreshing drinks, and shaved ice. Order online and we’ll deliver your treats right to your dorm.</span>
         </p>
       </div>
     </section>
@@ -223,14 +226,16 @@
            =================================================================== -->
       <div class="filter-wrapper">
         <span class="filter-label"><i class="fa fa-filter"></i> Filter:</span>
-        <button class="filter-btn active" data-filter="all">All Items (10)</button>
+        <button class="filter-btn active" data-filter="all">All Items (20)</button>
         <button class="filter-btn" data-filter="cake"><i class="fa fa-birthday-cake"></i> Cake</button>
         <button class="filter-btn" data-filter="drink"><i class="fa fa-glass"></i> Drink</button>
         <button class="filter-btn" data-filter="shaved-ice"><i class="fa fa-snowflake-o"></i> Shaved Ice</button>
+        <button class="filter-btn" data-filter="pasta"><i class="fa fa-cutlery"></i> Pasta</button>
+        <button class="filter-btn" data-filter="ramen"><i class="fa fa-fire"></i> Ramen</button>
       </div>
 
       <!-- ===================================================================
-           [MEMBER B & C] FOOD BLOG POSTS GRID (10 Items, Max 6 per page)
+           [MEMBER B & C] FOOD BLOG POSTS GRID (20 Items, Max 6 per page)
            =================================================================== -->
       <div class="food-grid" id="foodGrid">
 
@@ -255,8 +260,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -284,8 +289,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -313,8 +318,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -342,8 +347,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -371,8 +376,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -400,8 +405,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -429,8 +434,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -458,8 +463,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -487,8 +492,8 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -496,6 +501,35 @@
         </article>
 
         <!-- Food Item 10 -->
+        <article class="food-card" data-category="drink">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/drink4.jpg" alt="Iced Toffee Nut Latte">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Drink</div>
+              <h3 class="food-title">Iced Toffee Nut Latte</h3>
+              <p class="food-desc">
+               A smooth iced latte with buttery toffee notes and a mellow nutty aroma, topped with a swirl of whipped cream and golden sprinkles.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$130</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 11 -->
         <article class="food-card" data-category="shaved-ice">
           <div class="food-card-img-wrap" title="Click to enlarge photo">
             <img src="images/ice1.jpg" alt="Emerald Grape Snow Ice">
@@ -516,8 +550,268 @@
                   <i class="fa fa-minus"></i>
                 </button>
                 <span class="cart-qty" aria-live="polite">0</span>
-                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart">
-                  <i class="fa fa-cart-plus"></i> Add
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 12 -->
+        <article class="food-card" data-category="pasta">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/pasta1.jpg" alt="Squid Ink Risotto with Oven-Roasted Squid">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Pasta</div>
+              <h3 class="food-title">Squid Ink Risotto with Oven-Roasted Squid</h3>
+              <p class="food-desc">
+                Glossy squid ink risotto topped with a whole oven-roasted squid, served with broccoli and cherry tomatoes.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$370</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 13 -->
+        <article class="food-card" data-category="pasta">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/pasta2.jpg" alt="Shrimp Pasta in Spicy Cream Sauce">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Pasta</div>
+              <h3 class="food-title">Shrimp Pasta in Spicy Cream Sauce</h3>
+              <p class="food-desc">
+                Spaghetti tossed in a silky, spicy cream sauce and topped with whole shrimp. A touch of heat brings out the shrimp’s natural sweetness.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$330</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Food Item 14 -->
+        <article class="food-card" data-category="pasta">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/pasta3.jpg" alt="Salmon Spaghetti in Cream Sauce">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Pasta</div>
+              <h3 class="food-title">Salmon Spaghetti in Cream Sauce</h3>
+              <p class="food-desc">
+                Silky cream-coated spaghetti topped with a golden-seared salmon fillet and served with slices of zucchini.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$330</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 15 -->
+        <article class="food-card" data-category="ramen">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/ramen1.jpg" alt="Classic Shio Ramen">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Ramen</div>
+              <h3 class="food-title">Classic Shio Ramen</h3>
+              <p class="food-desc">
+                Thin noodles in a delicately seasoned shio broth, topped with sliced meat, napa cabbage, and nori. Diced red onion and scallions add a fresh bite.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$165</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 16 -->
+        <article class="food-card" data-category="ramen">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/ramen2.jpg" alt="Tonkotsu Ramen with Thick-Cut Chashu">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Ramen</div>
+              <h3 class="food-title">Tonkotsu Ramen with Thick-Cut Chashu</h3>
+              <p class="food-desc">
+                A rich pork bone broth topped with thick-cut chashu, spinach, a soft-boiled egg, and sheets of nori.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$270</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 17 -->
+        <article class="food-card" data-category="ramen">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/ramen3.jpg" alt="Creamy Chashu and Egg Ramen">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Ramen</div>
+              <h3 class="food-title">Creamy Chashu and Egg Ramen</h3>
+              <p class="food-desc">
+                A bowl of velvety, frothy broth topped with generous slices of chashu, a whole seasoned egg, cabbage, and diced red onion.
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$280</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 18 -->
+        <article class="food-card" data-category="ramen">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/ramen4.jpg" alt="Rich Beef Bone Broth Ramen">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Ramen</div>
+              <h3 class="food-title">Rich Beef Bone Broth Ramen</h3>
+              <p class="food-desc">
+                A rich, creamy beef bone broth with thin slices of meat arranged along the rim. Cherry tomatoes and shredded scallions brighten the bowl.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$330</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 19 -->
+        <article class="food-card" data-category="ramen">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/ramen5.jpg" alt="Silky White Broth Ramen with Sliced Meat">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Ramen</div>
+              <h3 class="food-title">Silky White Broth Ramen with Sliced Meat</h3>
+              <p class="food-desc">
+               A frothy white broth topped with slices of meat with browned edges, baby corn, and curls of scallion.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$260</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Food Item 20 -->
+        <article class="food-card" data-category="ramen">
+          <div class="food-card-img-wrap" title="Click to enlarge photo">
+            <img src="images/ramen6.jpg" alt="Creamy Chicken Broth Ramen with Shiitake">
+            <span class="img-zoom-hint"><i class="fa fa-search-plus"></i> Enlarge</span>
+          </div>
+          <div class="food-card-body">
+            <div class="food-card-details">
+              <div class="food-category-tag">Ramen</div>
+              <h3 class="food-title">Creamy Chicken Broth Ramen with Shiitake</h3>
+              <p class="food-desc">
+               A silky chicken broth topped with a whole shiitake cap, baby corn, and a soft-boiled egg, finished with diced red onion and shredded scallions.
+              </p>
+            </div>
+            <div class="food-footer">
+              <div class="food-price">NT$250</div>
+              <div class="cart-controls">
+                <button class="btn-cart-remove" type="button" title="Remove one from cart" aria-label="Remove one from cart" disabled>
+                  <i class="fa fa-minus"></i>
+                </button>
+                <span class="cart-qty" aria-live="polite">0</span>
+                <button class="btn-ocean-primary btn-cart-add" type="button" title="Add to cart" aria-label="Add to cart">
+                  <i class="fa fa-plus"></i>
                 </button>
               </div>
             </div>
@@ -746,6 +1040,18 @@
       </div>
       <div class="cart-panel-body" id="cartBody"></div>
       <div class="cart-panel-foot" id="cartFoot">
+        <div class="cart-guest-row" id="cartGuestRow" hidden>
+          <div class="cart-guest-note"><i class="fa fa-user-o"></i> Ordering as a guest &mdash; no account needed. Just tell us how to reach you.</div>
+          <div class="cart-guest-fields">
+            <label for="guestName">Name
+              <input id="guestName" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
+            </label>
+            <label for="guestPhone">Phone
+              <input id="guestPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="0912-345-678">
+            </label>
+          </div>
+          <small class="cart-address-error" id="guestError" hidden>Please enter your name and a valid phone number so the courier can reach you.</small>
+        </div>
         <div class="cart-address-row">
           <label for="cartAddressSelect"><i class="fa fa-map-marker"></i> Delivery Dorm Address</label>
           <select id="cartAddressSelect">
