@@ -356,7 +356,7 @@ h1, h2, h3, h4, h5, h6 {
    HERO / BANNER SECTION (Ocean Theme & Virtual Restaurant Highlight)
    -------------------------------------------------------------------------- */
 .ocean-hero {
-  margin: 0 0 28px;
+  margin: 0 0 14px;
   background: var(--color-sand-bg);
   border-radius: 0 0 24px 24px;
   overflow: hidden;
@@ -365,8 +365,8 @@ h1, h2, h3, h4, h5, h6 {
 .ocean-hero-banner {
   display: grid;
   place-items: center;
-  height: 50vh;
-  height: 50svh;
+  height: min(42vh, 340px);
+  height: min(42svh, 340px);
   min-height: 140px;
   padding: 12px 16px;
   box-sizing: border-box;
@@ -426,15 +426,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-copy {
-  padding: 16px 20px 28px;
+  container-type: inline-size;
+  padding: 10px clamp(6px, 1.2vw, 16px) 14px;
   text-align: center;
 }
 
 .hero-subtitle {
   color: #244d68;
-  font: italic clamp(14px, 1.5vw, 17px)/1.65 Georgia, serif;
-  max-width: 680px;
-  margin: 0 auto 20px;
+  font: italic 17px/1.5 Georgia, serif;
+  font-size: min(17px, 2.15cqi);
+  margin: 0;
+}
+
+.hero-subtitle span {
+  display: block;
+  white-space: nowrap;
 }
 
 .about-ocean {
