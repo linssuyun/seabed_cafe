@@ -183,6 +183,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const addressInput = document.getElementById("cartAddressSelect");
   const addressError = document.getElementById("cartAddressError");
   const addressSave = document.getElementById("cartAddressSave");
+  const guestRow = document.getElementById("cartGuestRow");
+  const guestNameInput = document.getElementById("guestName");
+  const guestPhoneInput = document.getElementById("guestPhone");
+  const guestError = document.getElementById("guestError");
   const paymentSelect = document.getElementById("cartPaymentSelect");
   const paymentError = document.getElementById("cartPaymentError");
   const cardFields = document.getElementById("cardFields");
@@ -387,8 +391,19 @@ document.addEventListener("DOMContentLoaded", function () {
     cartBody.innerHTML = html;
   }
 
+  // Guests (no account) get contact fields; registered members use their profile.
+  function syncGuestUI() {
+    const guest = !member.registered;
+    guestRow.hidden = !guest;
+    guestError.hidden = true;
+    const saveLabel = addressSave.closest("label");
+    if (saveLabel) saveLabel.hidden = guest;
+    if (guest) addressSave.checked = false;
+  }
+
   function openCart() {
     lastOrder = null;
+    syncGuestUI();
     if (!addressInput.value && typeof member !== "undefined") {
       addressInput.value = member.dorm || "";
       if (addressInput.selectedIndex === -1) addressInput.value = "";
@@ -500,6 +515,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
   confirmBtn.addEventListener("click", function () {
     if (cart.size === 0) return;
+    let contact = null;
+    if (!member.registered) {
+      const gName = guestNameInput.value.trim();
+      const gPhone = guestPhoneInput.value.trim();
+      if (!gName || gPhone.replace(/\D/g, "").length < 8) {
+        guestError.hidden = false;
+        (gName ? guestPhoneInput : guestNameInput).focus();
+        return;
+      }
+      guestError.hidden = true;
+      contact = { name: gName, phone: gPhone, guest: true };
+    }
     const address = addressInput.value.trim();
     if (!address) {
       addressError.hidden = false;
@@ -527,17 +554,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const orderItems = [];
     cart.forEach((qty, id) => orderItems.push({ title: products[id].title, qty: qty, price: products[id].price }));
     lastOrder = { number: number, items: cartItemCount(), total: total, address: address, payment: payment, paidByCard: method === "card" };
-    if (addressSave.checked) {
+    if (member.registered && addressSave.checked) {
       member.dorm = address;
       addressSave.checked = false;
     }
-    recordOrder({ number: number, createdAt: Date.now(), items: orderItems, total: total, currency: "TWD", address: address, payment: payment, coupon: coupon ? coupon.code : "" }, coupon);
+    recordOrder({ number: number, createdAt: Date.now(), items: orderItems, total: total, currency: "TWD", address: address, payment: payment, contact: contact, coupon: coupon ? coupon.code : "" }, coupon);
     selectedCoupon = "";
     resetPaymentForm();
     cart.clear();
     refreshCart();
     renderCartModal();
   });
+
+  [guestNameInput, guestPhoneInput].forEach(el => el.addEventListener("input", function () {
+    guestError.hidden = true;
+  }));
 
   addressInput.addEventListener("change", function () {
     if (this.value) {
@@ -590,12 +621,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function defaultMember() {
     return {
-      name: "Alex Chen",
-      studentId: "112001",
-      email: "alex.chen@campus.edu",
-      phone: "0912-345-678",
-      dorm: "Tsui-heng Dormitory A",
-      since: "2026-09-01",
+      registered: false,
+      name: "",
+      email: "",
+      phone: "",
+      dorm: "",
+      since: "",
       orders: [],
       coupons: [],              
       spins: { date: "", used: 0 }, 
@@ -609,6 +640,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (raw) {
         const saved = JSON.parse(raw);
         const m = Object.assign(defaultMember(), saved);
+        delete m.studentId;
+        // Members saved before guest checkout existed stay registered.
+        if (saved.registered === undefined) m.registered = true;
         // Remove the old sample order from previously saved member data.
         m.orders = (Array.isArray(m.orders) ? m.orders : []).filter(order =>
           !(order.number === "AB-4821" &&
@@ -697,12 +731,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderMemberHero() {
-    const initials = member.name.trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "AQ";
+    const initials = member.name.trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
     const active = activeOrderCount();
+    const guest = !member.registered;
     memberHero.innerHTML = `
-      <div class="member-avatar">${escapeHtml(initials)}</div>
+      <div class="member-avatar">${guest ? '<i class="fa fa-user-o"></i>' : escapeHtml(initials || "AQ")}</div>
       <div class="member-hero-info">
-        <h3>${escapeHtml(member.name)}</h3>
+        <h3>${guest ? "Guest" : escapeHtml(member.name)}</h3>
+        ${guest ? '<small style="color:var(--color-text-muted)">Not signed up &mdash; you can still order!</small>' : ""}
       </div>
       <div class="member-hero-points">
         <strong>${active}</strong>
@@ -750,10 +786,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderProfileTab() {
-    if (!editingProfile) {
+    const guest = !member.registered;
+    if (!guest && !editingProfile) {
       memberBody.innerHTML = `
         <div class="member-info-row"><span>Name</span><strong>${escapeHtml(member.name)}</strong></div>
-        <div class="member-info-row"><span>Student ID</span><strong>${escapeHtml(member.studentId)}</strong></div>
         <div class="member-info-row"><span>Email</span><strong>${escapeHtml(member.email)}</strong></div>
         <div class="member-info-row"><span>Phone</span><strong>${escapeHtml(member.phone)}</strong></div>
         <div class="member-info-row"><span>Dorm Address</span><strong>${escapeHtml(member.dorm)}</strong></div>
@@ -767,23 +803,28 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       return;
     }
+
+    // Guests see a sign-up form; members editing see the same form with their data.
+    const nameVal = member.name || guestNameInput.value.trim();
+    const phoneVal = member.phone || guestPhoneInput.value.trim();
     memberBody.innerHTML = `
+      ${guest ? '<div class="member-guest-banner"><i class="fa fa-info-circle"></i> You don\'t need an account to order &mdash; just add items and check out as a guest. Sign up only if you want to save your details and track your orders under a profile.</div>' : ""}
       <form class="member-form" id="profileForm">
-        <label>Name<input name="name" type="text" required maxlength="40" value="${escapeHtml(member.name)}"></label>
-        <label>Student ID<input name="studentId" type="text" required maxlength="20" pattern="[A-Za-z0-9]+" title="Letters and numbers only" value="${escapeHtml(member.studentId)}"></label>
+        <label>Name<input name="name" type="text" required maxlength="40" value="${escapeHtml(nameVal)}"></label>
         <label>Email<input name="email" type="email" required value="${escapeHtml(member.email)}"></label>
-        <label>Phone<input name="phone" type="tel" value="${escapeHtml(member.phone)}"></label>
+        <label>Phone<input name="phone" type="tel" value="${escapeHtml(phoneVal)}"></label>
         <label>Dorm Address
           <select name="dorm">
             ${dormOptionsHtml(member.dorm)}
           </select>
         </label>
         <div class="member-btn-row">
-          <button type="button" class="btn-ocean-outline" id="cancelProfileBtn">Cancel</button>
-          <button type="submit" class="btn-ocean-primary"><i class="fa fa-check"></i> Save</button>
+          ${guest ? "" : '<button type="button" class="btn-ocean-outline" id="cancelProfileBtn">Cancel</button>'}
+          <button type="submit" class="btn-ocean-primary"><i class="fa fa-check"></i> ${guest ? "Create Account" : "Save"}</button>
         </div>
       </form>`;
-    document.getElementById("cancelProfileBtn").addEventListener("click", function () {
+    const cancelBtn = document.getElementById("cancelProfileBtn");
+    if (cancelBtn) cancelBtn.addEventListener("click", function () {
       editingProfile = false;
       renderMember();
     });
@@ -791,14 +832,18 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       const data = new FormData(this);
       member.name = (data.get("name") || "").toString().trim() || member.name;
-      member.studentId = (data.get("studentId") || "").toString().trim() || member.studentId;
       member.email = (data.get("email") || "").toString().trim() || member.email;
       member.phone = (data.get("phone") || "").toString().trim();
       member.dorm = (data.get("dorm") || "").toString().trim();
+      const justRegistered = !member.registered;
+      if (justRegistered) {
+        member.registered = true;
+        member.since = todayISO();
+      }
       saveMember();
       editingProfile = false;
       renderMember();
-      showToast("Profile updated");
+      showToast(justRegistered ? "Account created \u2014 welcome aboard!" : "Profile updated");
     });
   }
 
@@ -828,6 +873,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="order-steps">${steps}</div>
         <div class="order-status-msg"><strong>${escapeHtml(STAGES[stage].name)}</strong> &mdash; ${escapeHtml(STAGES[stage].msg)} ${nextInfo}</div>
         <div class="order-items">${itemsText}${order.coupon ? " &bull; Coupon: " + escapeHtml(order.coupon) : ""}</div>
+        ${order.contact ? '<div class="order-items"><i class="fa fa-user-o"></i> ' + (order.contact.guest ? "Guest: " : "") + escapeHtml(order.contact.name) + " &bull; " + escapeHtml(order.contact.phone) + "</div>" : ""}
         ${order.address ? '<div class="order-items"><i class="fa fa-map-marker"></i> Deliver to: ' + escapeHtml(order.address) + "</div>" : ""}
         ${order.payment ? '<div class="order-items"><i class="fa fa-credit-card"></i> Payment: ' + escapeHtml(order.payment) + "</div>" : ""}
       </div>`;
