@@ -229,10 +229,10 @@ $foodsResult = $conn->query("SELECT * FROM foods ORDER BY id ASC");
            =================================================================== -->
       <div class="filter-wrapper">
         <span class="filter-label"><i class="fa fa-filter"></i> Filter:</span>
-        <button class="filter-btn active" data-filter="all">All Items (10)</button>
+        <button class="filter-btn active" data-filter="all">All Items (20)</button>
         <button class="filter-btn" data-filter="cake"><i class="fa fa-birthday-cake"></i> Cake</button>
         <button class="filter-btn" data-filter="drink"><i class="fa fa-glass"></i> Drink</button>
-        <button class="filter-btn" data-filter="shaved-ice"><i class="fa fa-snowflake-o"></i> Shaved Ice</button>
+        <button class="filter-btn" data-filter="ice"><i class="fa fa-snowflake-o"></i> Shaved Ice</button>
       </div>
 
       <!-- ===================================================================
