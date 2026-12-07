@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- 主機： 127.0.0.1
--- 產生時間： 2026-12-07 08:56:58
+-- 產生時間： 2026-12-07 09:08:42
 -- 伺服器版本： 10.11.19-MariaDB
 -- PHP 版本： 8.5.13
 
@@ -71,7 +71,7 @@ INSERT INTO `foods` (`id`, `name`, `category`, `price`, `description`, `image`, 
 (15, 'Abyssal Tonkotsu Ramen', 'ramen', 230.00, 'Slow-simmered pork bone broth with chashu, soft-boiled egg, and scallions.', 'images/ramen1.jpg', '2026-12-07 07:16:06'),
 (16, 'Sea-Breeze Shoyu Ramen', 'ramen', 210.00, 'Clear savory soy sauce broth served with bamboo shoots and nori seaweed.', 'images/ramen2.jpg', '2026-12-07 07:16:06'),
 (17, 'Coral Spicy Miso Ramen', 'ramen', 235.00, 'Rich red miso broth with a kick of chili oil, sweet corn, and tender pork.', 'images/ramen3.jpg', '2026-12-07 07:16:06'),
-(18, 'Kelp Forest Shio Ramen', 'ramen', 205.00, 'Light and refreshing sea-salt broth with delicate noodles and ajitama egg.', 'ramen4.jpg', '2026-12-07 07:16:06'),
+(18, 'Kelp Forest Shio Ramen', 'ramen', 205.00, 'Light and refreshing sea-salt broth with delicate noodles and ajitama egg.', 'images/ramen4.jpg', '2026-12-07 07:16:06'),
 (19, 'Midnight Black Garlic Ramen', 'ramen', 245.00, 'Bold roasted black garlic oil ramen topped with crispy shallots and chashu.', 'images/ramen5.jpg', '2026-12-07 07:16:06'),
 (20, 'Harbor Curry Cheese Ramen', 'ramen', 250.00, 'Warm Japanese curry broth finished with melted cheese for late-night study.', 'images/ramen6.jpg', '2026-12-07 07:16:06');
 
