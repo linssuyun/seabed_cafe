@@ -1519,9 +1519,10 @@ document.addEventListener("DOMContentLoaded", function () {
       syncLoop();
     }
 
-    layer.addEventListener("click", function (e) {
+      layer.addEventListener("pointerdown", function (e) {
       const el = e.target.closest(".fish");
       if (!el) return;
+      e.preventDefault();
       const f = fishes.find(x => x.el === el);
       if (f) catchFish(f);
     });
