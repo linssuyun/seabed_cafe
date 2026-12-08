@@ -559,6 +559,19 @@ document.addEventListener("DOMContentLoaded", function () {
       addressSave.checked = false;
     }
     recordOrder({ number: number, createdAt: Date.now(), items: orderItems, total: total, currency: "TWD", address: address, payment: payment, contact: contact, coupon: coupon ? coupon.code : "" }, coupon);
+        // 同步將訂單寫入 MySQL 資料庫
+    const summaryText = orderItems.map(i => `${i.title} x${i.qty}`).join(", ");
+    fetch("checkout.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer_name: contact ? contact.name : (member.name || "Member"),
+        student_id: contact ? contact.phone : (member.phone || "Registered"),
+        dorm_room: address,
+        items_summary: summaryText + " (" + payment + ")",
+        total_price: total
+      })
+    }).catch(err => console.error("Order DB sync error:", err));
     selectedCoupon = "";
     resetPaymentForm();
     cart.clear();
