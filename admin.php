@@ -68,6 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // 4. 撈出所有餐點顯示在列表 (Read)
 $foods = $conn->query("SELECT * FROM foods ORDER BY id DESC");
+$orders = $conn->query("SELECT * FROM orders ORDER BY id DESC");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -192,5 +193,39 @@ $foods = $conn->query("SELECT * FROM foods ORDER BY id DESC");
     </div>
 
   </div>
+        <!-- 顧客訂單列表 -->
+    <div class="admin-card" style="overflow-x:auto;">
+      <h3 style="margin-top:0;color:#03045e;font-weight:700;"><i class="fa fa-shopping-bag"></i> Customer Orders (<?= $orders ? $orders->num_rows : 0 ?>)</h3>
+      <table class="w3-table w3-bordered w3-striped">
+        <thead>
+          <tr style="background:#e0f2fe;color:#03045e;">
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Phone / ID</th>
+            <th>Dorm Room</th>
+            <th>Items & Payment</th>
+            <th>Total</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php if ($orders && $orders->num_rows > 0): ?>
+            <?php while ($ord = $orders->fetch_assoc()): ?>
+              <tr>
+                <td>#<?= $ord['id'] ?></td>
+                <td><strong><?= htmlspecialchars($ord['customer_name']) ?></strong></td>
+                <td><?= htmlspecialchars($ord['student_id']) ?></td>
+                <td><?= htmlspecialchars($ord['dorm_room']) ?></td>
+                <td><?= htmlspecialchars($ord['items_summary']) ?></td>
+                <td><strong>NT$<?= number_format($ord['total_price'], 0) ?></strong></td>
+                <td style="font-size:12px;color:#64748b;"><?= $ord['created_at'] ?></td>
+              </tr>
+            <?php endwhile; ?>
+          <?php else: ?>
+            <tr><td colspan="7" class="w3-center" style="color:#64748b;">No orders yet.</td></tr>
+          <?php endif; ?>
+        </tbody>
+      </table>
+    </div>
 </body>
 </html>
