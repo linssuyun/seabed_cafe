@@ -114,7 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <form method="POST" action="login.php">
       <div class="w3-section">
         <label style="font-size:13px;font-weight:600;color:#03045e;">Username</label>
-        <input class="w3-input w3-border w3-round-large" type="text" name="username" required placeholder="admin">
+        <input class="w3-input w3-border w3-round-large" type="text" name="" required placeholder="admin">
       </div>
       <div class="w3-section">
         <label style="font-size:13px;font-weight:600;color:#03045e;">Password</label>
